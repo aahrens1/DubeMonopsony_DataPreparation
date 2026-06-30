@@ -3,3 +3,4 @@ __pycache__/*
 .Rproj*
 .Rhistory
 .Rproj.user
+output_R/

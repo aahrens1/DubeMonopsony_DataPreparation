@@ -1,0 +1,8 @@
+.git
+.gitignore
+**/__pycache__
+*.pyc
+.DS_Store
+.Rproj.user
+.Rhistory
+README.md
