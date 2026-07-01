@@ -73,7 +73,7 @@ then run the R script. Two gotchas:
   `ml_pipeline.py`) or supply pre-trained `ml_output/fitted_ipeirotis_*.pkl` models.
 - **`ipeirotis_cleaned.csv`** is *not* emitted by the pipeline — `clean_group_data.py`
   saves only `cleaned_data/ipeirotis_cleaned.pkl`. Export it to CSV after the cleaning
-  step (the same `pandas.read_pickle(...).to_csv(...)` pattern as `convert_to_csv.py`),
+  step (a simple `pandas.read_pickle(...).to_csv(...)`),
   writing `cleaned_data/ipeirotis_cleaned.csv` with at least the `group_id`,
   `description`, and `kw_parsed` columns the R merge needs.
 
@@ -147,8 +147,7 @@ requires the presence of: `global_settings.py`, `compute_group_stats.py`,
 `double_ml_estimate.py` (imported even though their heavy steps are off by default —
 see the note below). The NLTK `stopwords` corpus that `mturk_doc2vec.py` and
 `mturk_lda.py` use is baked into the Docker image, so no download is needed at run
-time. (`Save_dataset.do`, `compile_files.R`, `convert_to_csv.py`, and the `.Rproj`
-files are not part of this pipeline.)
+time.
 
 **Generated automatically.** On first run the pipeline creates these output folders
 as siblings of `double_ml_code/`: `group_data/`, `cleaned_data/`, `doc2vec_output/`,
