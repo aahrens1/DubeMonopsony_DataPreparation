@@ -3,4 +3,16 @@ __pycache__/*
 .Rproj*
 .Rhistory
 .Rproj.user
+# Large / regenerated data dirs — never commit (GitHub rejects >100 MB blobs)
+raw_data/
+estimates/
+group_data/
+cleaned_data/
+doc2vec_output/
+lda_output/
+ml_input/
+ml_output/
+predictive_feats/
+stata_input/
+output/
 output_R/

@@ -8,8 +8,10 @@ import re
 import pandas as pd
 import numpy as np
 
-group_data_path = os.path.join("..","group_data")
-cleaned_path = os.path.join("..","cleaned_data")
+from global_settings import output_paths
+
+group_data_path = output_paths["group"]     # generated (OUT_DIR/group_data)
+cleaned_path = output_paths["cleaned"]       # generated (OUT_DIR/cleaned_data)
 
 def cleanGroupData(dataset):
     # Before anything else, make sure there's a cleaned data (output) folder
@@ -41,13 +43,18 @@ def cleanGroupData(dataset):
    
     ## compute log_reward and log_duration
 
-    hit_df["duration"] = pd.to_timedelta(hit_df["duration"], errors="coerce").dt.total_seconds() / 60.0
-    hit_df.loc[hit_df["duration"] <= 0, "duration"] = np.nan
-    hit_df["log_duration"] = np.log(hit_df["duration"])
-
     hit_df["reward"] = pd.to_numeric(hit_df["reward"], errors="coerce")
     hit_df.loc[hit_df["reward"] <= 0, "reward"] = np.nan
     hit_df["log_reward"] = np.log(hit_df["reward"])
+
+    # `duration` arrives already in float minutes from compute_group_stats.py.
+    # Floor to whole minutes to reproduce the original `astype('timedelta64[m]')`
+    # behaviour (minute-resolution timedeltas were removed in pandas 2.x). The old
+    # `pd.to_timedelta(duration)` here had no unit, so it reinterpreted the minutes
+    # as nanoseconds and shrank every value by 6e10.
+    hit_df["duration"] = np.floor(pd.to_numeric(hit_df["duration"], errors="coerce"))
+    hit_df.loc[hit_df["duration"] <= 0, "duration"] = np.nan
+    hit_df["log_duration"] = np.log(hit_df["duration"])
 
     ## And mark as invalid those observations where last_hits > first_hits
     ## (Note: only for ipeirotis data)

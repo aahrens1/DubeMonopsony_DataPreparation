@@ -3,13 +3,16 @@
 # given group), first hits, last hits, plus time gap features. Then collapses
 # into a group-level dataset and merges in the metadata ([dataset]_meta.csv),
 # to produce the final ([dataset]_group.csv) dataset
+import argparse
 import os
 
 import pandas as pd
 import numpy as np
 
-data_path = os.path.join("..","raw_data")
-group_path = os.path.join("..","group_data")
+from global_settings import input_paths, output_paths
+
+data_path = input_paths["raw_data"]      # read-only inputs (REPL_DIR/raw_data)
+group_path = output_paths["group"]       # generated (OUT_DIR/group_data)
 
 def computeGroupStats(dataset):
     # Before anything else, make sure there's a group data (output) folder
